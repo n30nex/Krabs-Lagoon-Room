@@ -123,10 +123,10 @@ index 72e5ff9..e391322 100644
    void logRx(mesh::Packet* pkt, int len, float score) override;
    void logTx(mesh::Packet* pkt, int len) override;
 diff --git a/variants/heltec_v3/platformio.ini b/variants/heltec_v3/platformio.ini
-index 4bd3819..890a8cc 100644
+index 4bd3819..32c2fba 100644
 --- a/variants/heltec_v3/platformio.ini
 +++ b/variants/heltec_v3/platformio.ini
-@@ -560,2 +560,10 @@ extends = Heltec_lora32_v3
+@@ -560,2 +560,15 @@ extends = Heltec_lora32_v3
  build_src_filter = ${Heltec_lora32_v3.build_src_filter}
    +<../examples/kiss_modem/>
 +
@@ -137,3 +137,8 @@ index 4bd3819..890a8cc 100644
 +  -D DISPLAY_CLASS=SSD1306Display
 +  -D KRABS_LAGOON_PUBLIC_ROOM=1
 +  -include lagoon-private/credentials.h
++build_src_filter =
++  ${env:Heltec_v3_room_server.build_src_filter}
++  -<helpers/MQTTMessageBuilder.cpp>
++  -<helpers/JWTHelper.cpp>
++  -<helpers/bridges/MQTTBridge.cpp>
